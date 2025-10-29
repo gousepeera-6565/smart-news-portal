@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | NewsPortal</title>
+    <link rel="stylesheet" href="homepage.css/login.css">
+</head>
+<body>
+
+    <!-- Navbar (optional) -->
+    <header> 
+        <div class="logo">
+            <img src="https://c8.alamy.com/comp/PR1RFR/news-logo-illustration-PR1RFR.jpg" class="logo-img" alt="NewsPortal Logo"> 
+            GM_NEWS
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="login-container">
+            <h2>Login to NewsPortal</h2>
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                
+                <!-- Login Button -->
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+            
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message" style="display: none;">
+                <p>Login Successful! Redirecting...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (optional) -->
+    <footer>
+        <p>© 2025 NewsPortal. All rights reserved.</p>
+        <div class="social-media">
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Get form elements
+        const loginForm = document.getElementById('loginForm');
+        const successMessage = document.getElementById('successMessage');
+
+        // Form submit event
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Mock login validation (replace with actual validation logic)
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'admin' && password === 'admin') {  // Simple example
+                // Show success message
+                successMessage.style.display = 'block';
+
+                // Redirect to homepage after 2 seconds
+                setTimeout(function() {
+                    window.location.href = 'index.html';  // Redirect to homepage
+                }, 2000);  // 2 seconds delay
+            } else {
+                alert("Invalid username or password! Please try again.");
+            }
+        });
+    </script>
+
+</body>
+</html>

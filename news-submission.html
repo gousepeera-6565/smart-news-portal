@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add News | NewsPortal</title>
+    <link rel="stylesheet" href="homepage.css/news-submission.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">
+            <img src="https://c8.alamy.com/comp/PR1RFR/news-logo-illustration-PR1RFR.jpg" alt="NewsPortal Logo"> 
+            GM_NEWS
+        </div>
+    </header>
+
+    <!-- Add News Section -->
+    <section class="add-news">
+        <div class="add-news-container">
+            <h2>Add Your News</h2>
+            <form id="news-form" action="javascript:void(0);" method="POST">
+                <div class="form-group">
+                    <label for="title">News Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter News Title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="world">World</option>
+                        <option value="politics">Politics</option>
+                        <option value="technology">Technology</option>
+                        <option value="sports">Sports</option>
+                        <option value="movies">Movies</option>
+                        <option value="health">Health & Lifestyle</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="news-image">Upload Image</label>
+                    <input type="file" id="news-image" name="news-image" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="news-content">News Content</label>
+                    <textarea id="news-content" name="news-content" rows="6" placeholder="Write your news here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="submit-news-btn">Submit News</button>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            <div id="success-message" class="success-message" style="display:none;">
+                <p>Your news has been successfully submitted!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 NewsPortal. All rights reserved.</p>
+    </footer>
+
+    <!-- Script for handling form submission and redirection -->
+    <script>
+        // Form submission handler
+        document.getElementById('news-form').addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevent default form submission
+
+            // Show success message
+            document.getElementById('success-message').style.display = 'block';
+
+            // Hide the form after submission (optional)
+            document.getElementById('news-form').style.display = 'none';
+
+            // Redirect to the homepage after 3 seconds
+            setTimeout(function () {
+                window.location.href = 'index.html'; // Redirect to home page
+            }, 3000); // 3-second delay
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | NewsPortal</title>
+    <link rel="stylesheet" href="homepage.css/signup.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">
+            <img src="https://c8.alamy.com/comp/PR1RFR/news-logo-illustration-PR1RFR.jpg" class="logo-img" alt="NewsPortal Logo">
+            GM_NEWS
+        </div>
+    </header>
+
+    <!-- Sign Up Section -->
+    <section class="signup-section">
+        <div class="signup-container">
+            <h2>Create an Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required placeholder="Confirm your password">
+                </div>
+                
+                <button type="submit" class="signup-btn">Sign Up</button>
+                <p id="error-message" style="color: red; display: none;">Passwords do not match!</p>
+            </form>
+            <p>Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 NewsPortal. All rights reserved.</p>
+        <div class="social-media">
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        // Get references to the form and error message elements
+        const form = document.getElementById('signupForm');
+        const errorMessage = document.getElementById('error-message');
+
+        // Add an event listener to handle form submission
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the form from submitting to the server
+
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Validate if the passwords match
+            if (password !== confirmPassword) {
+                errorMessage.style.display = 'block'; // Show error message if passwords don't match
+            } else {
+                // Proceed with sign-up (for now, just redirect to home page)
+                alert('Sign Up successful!');  // Optional: alert for successful sign up
+                window.location.href = 'index.html'; // Redirect to home page
+            }
+        });
+    </script>
+
+</body>
+</html>

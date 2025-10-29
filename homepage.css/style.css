@@ -1,0 +1,424 @@
+ /* Global Styles */
+ * {
+    
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+/*-------------*/
+/* News Ticker (Scrolling Headlines) */
+.news-ticker {
+    background-color: #333;  /* Slightly lighter background for a modern look */
+    color: #fff;  /* White text */
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;  /* Make the text bold */
+    overflow: hidden;
+    white-space: nowrap;  /* Prevent text from wrapping */
+    border-bottom: 2px solid #FFD700;  /* Optional: adds a golden border at the bottom */
+}
+
+.news-ticker p {
+    animation: ticker 25s linear infinite;  
+    animation-play-state: running; 
+    display: inline-block;
+    padding-left: 100%;  /* Start position off-screen */
+   
+}
+
+@keyframes ticker {
+    0% {
+        transform: translateX(100%);  /* Start from the right */
+    }
+    100% {
+        transform: translateX(-100%);  /* End off-screen to the left */
+    }
+}
+
+/* Emphasize "Breaking News" with a different color */
+.news-ticker p::before {
+    content: "🔥 Breaking News: "; /* Adds a 'breaking news' label before the text */
+    color: #FFD700;  /* Gold color for "Breaking News" */
+    font-weight: bold;
+    font-size: 20px;  /* Slightly larger size for emphasis */
+}
+
+  /* Add this to your styles.css file */
+
+/* Style for the dropdown menu */
+nav ul li.dropdown {
+    position: relative; /* To position the submenu correctly */
+}
+
+/* Initially hidden submenu */
+nav ul li.dropdown .submenu {
+    display: none; /* Hide submenu by default */
+    position: absolute;
+    left: 0;
+    top: 100%;
+    list-style-type: none;
+    padding: 0;
+    background-color: transparent; /* No background */
+    box-shadow: none;
+    opacity: 0; /* Start with the submenu hidden */
+    transition: opacity 0.4s ease, transform 0.3s ease; /* Smooth transition */
+    transform: translateY(10px); /* Slightly shifted down */
+    z-index: 999; /* Ensure it's above other elements */
+}
+
+/* Display submenu when the "World" menu item is hovered */
+nav ul li.dropdown:hover .submenu {
+    display: block; /* Show the submenu */
+    opacity: 1; /* Make it visible */
+    transform: translateY(0); /* Bring it into its place */
+}
+
+/* Style for each item in the submenu (text-only) */
+nav ul li.dropdown .submenu li a {
+    display: block;
+    padding: 12px 20px; /* Increased padding for better spacing */
+    text-decoration: none;
+    color: #cbcfd0; /* Light text color */
+    font-size: 16px;
+    font-weight: 500; /* Medium font weight */
+    transition: color 0.3s ease, transform 0.3s ease; /* Smooth color transition */
+}
+
+/* Hover effect for submenu items */
+nav ul li.dropdown .submenu li a:hover {
+    color: #a61b61; /* Change color to blue on hover */
+    transform: translateX(10px); /* Slight movement to the right */
+}
+
+/* Optional: Add subtle underline effect on hover */
+nav ul li.dropdown .submenu li a:hover::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #d84814; /* Blue underline */
+    transition: width 0.3s ease;
+    margin-top: 5px;
+}
+
+/* Optional: Slide-in animation for the dropdown */
+nav ul li.dropdown:hover .submenu {
+    animation: slideIn 0.5s ease-out forwards;
+}
+
+/* Slide-in effect */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+ /*......................*/
+ /* Search Bar Styles------------------- */
+.search-bar {
+    display: flex;
+    align-items: center;
+    margin-left: auto; /* Push the search bar to the right */
+ 
+}
+
+.search-bar input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    width: 200px; /* Adjust width as needed */
+    transition: border-color 0.3s ease;
+}
+
+.search-bar input[type="text"]:focus {
+    border-color: #555; /* Highlight the input field when focused */
+    border-radius: 10px;
+}
+
+.search-bar button {
+    padding: 8px 16px;
+    background-color: #333; /* Dark background for the button */
+    color: #fff; /* White text */
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 10px; /* Space between input and button */
+    transition: background-color 0.3s ease;
+}
+
+.search-bar button:hover {
+    background-color: #555; /* Darken the button on hover */
+}
+  
+/* Body background image------------------- */
+body {
+    background: url('https://your-image-url.com/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    line-height: 1.6;
+}
+.logo-img {
+    height: 40px;  /* Adjust size of the logo */
+    margin-right: 10px;  /* Space between logo and text */
+    vertical-align: middle;  /* Vertically center the logo with the text */
+}
+/* Animation Styles */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.news-item, .trending-item {
+    animation: fadeIn 1s ease-in-out;
+}
+
+
+/* Navbar-------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgb(29, 29, 29); /* Semi-transparent background */
+    color: rgba(31, 30, 30, 0.875);
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #e5dee2;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #007bff;
+}
+
+/* Featured Section with background image */
+.featured {
+    background: url('https://static.vecteezy.com/system/resources/thumbnails/004/216/831/original/3d-world-news-background-loop-free-video.jpg ') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    position: relative; /* To ensure the content doesn't overlap */
+}
+
+.featured::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+    z-index: 1;
+}
+
+.featured-content {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.featured img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.featured img:hover {
+    transform: scale(1.05);
+}
+
+.featured h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.featured p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.read-more {
+    padding: 12px 25px;
+    background-color: #0056b3;
+    /* Blue background for the button */
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    border-radius: 15px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.read-more:hover {
+    background-color: #d94322;
+    transform: scale(1.05);
+}
+
+/* News Grid Section */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px 20px;
+}
+
+/* News Item */
+.news-item {
+    background: #e8e4e4;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 15px;
+    text-align: center;
+}
+
+.news-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* News Item Image Styling */
+.news-item img {
+    width: 100%; /* Set the width of the image to 100% of its parent container */
+    max-width: 300px; /* Limit the max width of the image */
+    height: 200px; /* Set a fixed height for all images */
+    object-fit: cover; /* Ensures the image covers the area without distorting */
+    border-radius: 10px; /* Rounded corners for a smoother look */
+    margin-bottom: 15px; /* Space between image and text */
+    transition: transform 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.news-item img:hover {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+.background {
+    background-color: rgb(8, 52, 67);
+    padding: 20px;
+}
+
+
+/* News Item Title & Description */
+.news-item h2 {
+    font-size: 22px;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+.news-item p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* News Item Link */
+.news-item a {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #007BFF;
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    transition: background-color 0.3s;
+}
+
+.news-item a:hover {
+    background-color: #da1515;
+}
+/*.........*/
+/* Add Your News Section */
+.add-your-news {
+    background-color: #ede8e6; /* Light background color */
+    padding: 20px ;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    margin-right:  500px;
+    margin-left: 500px ;
+    border-radius: 40px; /* Rounded corners */
+    box-shadow: 0 4px 15px rgba(160, 152, 152, 0.1); /* Subtle shadow for depth */
+}
+
+.add-your-news h3 {
+    font-size: 24px; /* Larger font size for the heading */
+    font-weight: bold; /* Bold text for emphasis */
+    margin-bottom: 10px;
+    color: #333; /* Dark text color */
+}
+
+.add-your-news p {
+    font-size: 16px; /* Medium font size for paragraph */
+    margin-bottom: 20px;
+    color: #555; /* Slightly lighter color for paragraph text */
+}
+
+.submit-news-btn {
+    background-color: #bc555b; /* Blue background for the button */
+    color: white; /* White text */
+    padding: 10px 20px; /* Padding for spacing */
+    text-decoration: none;
+    font-size: 16px; /* Consistent text size */
+    border-radius: 15px; /* Rounded button */
+    transition: background-color 0.3s ease; /* Smooth hover effect */
+}
+
+.submit-news-btn:hover {
+    background-color: #e93232; /* Darker blue on hover */
+
+}
+
+/* Optional: Add more space for better readability */
+.add-your-news p, .add-your-news h3 {
+    line-height: 1.5; /* Improved line height */
+}
+/*...........*/
+
+/* Footer */
+footer {
+    text-align: center;
+    background: #191919;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
